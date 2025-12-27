@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import serverless from "serverless-http";
 import connectDB from "./config/db.js";
 import inventoryRoutes from "./routes/inventoryRoutes.js";
 import dotenv from "dotenv";
@@ -24,6 +25,5 @@ app.get("/", (req, res) => {
   res.send("Inventory API running");
 });
 
-app.listen(PORT, () => {
-  console.log(`🚀 Server running on http://localhost:${PORT}`);
-});
+// export for vercel
+export default serverless(app);
